@@ -1,0 +1,12 @@
+# Editor and system files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Private notes: never publish them
+PENDIENTES.md
+*.local.md
+.env
+.env.*

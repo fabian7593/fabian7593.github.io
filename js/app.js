@@ -828,15 +828,24 @@
     var cv = $('#heroRain'), hero = $('#inicio');
     if (!cv || !cv.getContext || reduceMotion.matches) return;
     var ctx = cv.getContext('2d'), cols = [], fs = 15, W = 0, H = 0, raf = 0, last = 0, seen = true;
+    /* Phones get their own settings: sharper and brighter glyphs, longer trails and columns that
+       come back sooner. Without them the few narrow columns look like stray pixels, not rain. */
+    var small = false, fade = .1, respawn = .96, alphaMin = .45;
     function size() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       W = hero.clientWidth; H = hero.clientHeight;
+      small = W < 700;
+      var dpr = Math.min(window.devicePixelRatio || 1, small ? 2 : 1.5);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      fs = W < 700 ? 13 : 15;
+      fs = 15;
+      fade = small ? .065 : .1;          /* lower = longer trails */
+      respawn = small ? .9 : .96;        /* lower = an empty column starts again sooner */
+      alphaMin = small ? .6 : .45;
       cols = [];
-      for (var i = 0, n = Math.ceil(W / fs); i < n; i++) cols.push({ y: H * (Math.random() * 1.3 - .5), wait: 0, every: 1 + (Math.random() * 3 | 0) });
-      for (var k = 0; k < 40; k++) step();   /* start with trails already on screen */
+      for (var i = 0, n = Math.ceil(W / fs); i < n; i++) {
+        cols.push({ y: small ? H * (Math.random() * 1.1 - .2) : H * (Math.random() * 1.3 - .5), wait: 0, every: 1 + (Math.random() * 3 | 0) });
+      }
+      for (var k = 0; k < (small ? 70 : 40); k++) step();   /* start with trails already on screen */
     }
     function frame(now) {
       raf = requestAnimationFrame(frame);
@@ -846,20 +855,20 @@
     }
     function step() {
       ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = 'rgba(0, 0, 0, .1)';
+      ctx.fillStyle = 'rgba(0, 0, 0, ' + fade + ')';
       ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'source-over';
-      ctx.font = '500 ' + fs + 'px ui-monospace, "Cascadia Mono", Consolas, monospace';
+      ctx.font = (small ? '600 ' : '500 ') + fs + 'px ui-monospace, "Cascadia Mono", Consolas, monospace';
       for (var i = 0; i < cols.length; i++) {
         var c = cols[i];
         if (c.wait-- > 0) continue;
         c.wait = c.every;
         c.y += fs;
         if (c.y > 0) {
-          ctx.fillStyle = Math.random() < .1 ? 'rgba(223, 232, 251, .95)' : 'rgba(88, 122, 188, ' + (.45 + Math.random() * .45).toFixed(2) + ')';
+          ctx.fillStyle = Math.random() < .1 ? 'rgba(223, 232, 251, .95)' : 'rgba(88, 122, 188, ' + (alphaMin + Math.random() * (1 - alphaMin)).toFixed(2) + ')';
           ctx.fillText(RAIN_GLYPHS.charAt(Math.random() * RAIN_GLYPHS.length | 0), i * fs, c.y);
         }
-        if (c.y > H + fs && Math.random() > .96) { c.y = -Math.random() * H * .4; c.every = 1 + (Math.random() * 3 | 0); }
+        if (c.y > H + fs && Math.random() > respawn) { c.y = -Math.random() * H * (small ? .25 : .4); c.every = 1 + (Math.random() * 3 | 0); }
       }
     }
     function run() { if (!raf && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }

@@ -844,8 +844,10 @@ body.is-cv .social, body.is-cv .totop { display: none; }
 }
 .hero__rain.is-on { opacity: .7; }
 @media (max-width: 760px) {
-  .hero__rain { -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .35) 45%, rgba(0, 0, 0, .15) 100%); mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .35) 45%, rgba(0, 0, 0, .15) 100%); }
-  .hero__rain.is-on { opacity: .5; }
+  /* Phones: the text sits on top of the rain, so the rain stays strong at the top and the bottom
+     and steps back (not away) behind the paragraph in the middle. */
+  .hero__rain { -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .7) 22%, rgba(0, 0, 0, .32) 45%, rgba(0, 0, 0, .38) 70%, rgba(0, 0, 0, .75) 100%); mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .7) 22%, rgba(0, 0, 0, .32) 45%, rgba(0, 0, 0, .38) 70%, rgba(0, 0, 0, .75) 100%); }
+  .hero__rain.is-on { opacity: .85; }
 }
 .anim .hero__name { animation: nameIn 1.3s var(--ease) both; }
 @keyframes nameIn { from { opacity: 0; filter: blur(14px); transform: translate3d(0, 26px, 0) scale(.985); } }

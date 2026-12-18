@@ -35,7 +35,7 @@ window.CONTENT = {
     /* The photos in About (4:5). With two, they take turns behind a blue "digital rain".
        Leave [] and the section shows the initials. */
     photo: ["assets/foto-retrato.jpg", "assets/foto-arcane.jpg"],
-    cv: { es: "assets/cv/CV-Fabian-Rosales-ES.pdf", en: "assets/cv/CV-Fabian-Rosales-EN.pdf" }
+    cv: { es: "assets/cv/CV-Fabian-Rosales-ES-2027.pdf", en: "assets/cv/CV-Fabian-Rosales-EN-2027.pdf" }
   },
 
   /* ------------------------------------------------------------------ */

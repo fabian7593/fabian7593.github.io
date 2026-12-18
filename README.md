@@ -93,7 +93,7 @@ Save, then reload the browser (Ctrl+F5 to skip the cache).
 |---|---|
 | Name, alias, page title | `content.js` → `meta` |
 | WhatsApp, email, LinkedIn, GitHub, YouTube | `content.js` → `links` |
-| The resume PDFs | replace the files in `assets/cv/` (keep the names) or change `links.cv` |
+| The resume PDFs | put the new files in `assets/cv/` and point `links.cv` to them (names end in the year: `-2027.pdf`) |
 | The photos in About | `assets/foto-*.jpg` (4:5, vertical) and `links.photo` |
 | Hero sentence | `content.js` → `hero` |
 | Hero small line "AI · Backend · Web..." | `content-ai.js` → `C.hero.kicker` |

@@ -904,3 +904,8 @@ body.is-cv .social, body.is-cv .totop { display: none; }
 
 /* a third fact (the alias) takes the whole row */
 .facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* ------------------- education (its own section, near the end) ------------------- */
+.edu2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; }
+.edu2 .about__h { margin-top: 0; }
+@media (max-width: 760px) { .edu2 { grid-template-columns: 1fr; } }

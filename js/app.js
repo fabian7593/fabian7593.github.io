@@ -394,8 +394,9 @@
     $('#servicesCta').href = C.links.whatsapp;
   }
 
-  function eduHTML() {
-    return C.about.education.map(function (e) {
+  /* courses = true lists the recent courses ("Continuous learning"); false lists education and certifications. */
+  function eduHTML(courses) {
+    return C.about.education.filter(function (e) { return !!e.course === courses; }).map(function (e) {
       return '<li><span>' + T(e.year) + '</span><b>' + T(e.name) + '</b><i>' + T(e.org) + '</i></li>';
     }).join('');
   }
@@ -405,7 +406,8 @@
     $('#aboutFacts').innerHTML = C.about.facts.map(function (f) {
       return '<div><dt>' + T(f.k) + '</dt><dd>' + T(f.v) + '</dd></div>';
     }).join('');
-    $('#education').innerHTML = eduHTML();
+    $('#education').innerHTML = eduHTML(false);
+    $('#courses').innerHTML = eduHTML(true);
     $$('#photo .about__img').forEach(function (im) {
       im.alt = t(im.getAttribute('data-i') === '1' ? (C.about.photoAlt2 || C.about.photoAlt) : C.about.photoAlt);
     });
@@ -1014,7 +1016,7 @@
             '<section><h2>' + T(U.skills) + '</h2><dl class="cv__dl">' + C.skills.groups.map(function (g) {
               return '<div><dt>' + T(g.name) + '</dt><dd>' + g.items.map(T).join(', ') + '</dd></div>';
             }).join('') + '</dl></section>' +
-            '<section><h2>' + T(U.education) + '</h2><ul class="cv__edu">' + C.about.education.map(function (e) {
+            '<section><h2>' + T(U.education) + '</h2><ul class="cv__edu">' + C.about.education.filter(function (e) { return !e.course; }).concat(C.about.education.filter(function (e) { return e.course; })).map(function (e) {
               return '<li><em>' + T(e.year) + '</em><span>' + T(e.name) + ' <i>· ' + T(e.org) + '</i></span></li>';
             }).join('') + '</ul></section>' +
         '</div>' +

@@ -814,13 +814,16 @@ window.CONTENT = {
       { k: { es: "Idiomas", en: "Languages" }, v: { es: "Español (nativo) · Inglés (B2)", en: "Spanish (native) · English (B2)" } },
       { k: { es: "Alias", en: "Alias" }, v: { es: "Arcane Coder — mi marca para open source y trabajo creativo", en: "Arcane Coder — my brand for open source and creative work" }, cv: { es: "Alias: Arcane Coder", en: "Alias: Arcane Coder" } }
     ],
-    educationTitle: { es: "Formación y certificaciones", en: "Education and certifications" },
+    educationTitle: { es: "Formación.", en: "Education." },
+    formalTitle: { es: "Títulos y certificaciones", en: "Degrees and certifications" },
+    coursesTitle: { es: "Aprendizaje continuo", en: "Continuous learning" },
+    /* course: true puts an item under "Continuous learning"; the rest are education and certifications. */
     education: [
-      { year: "2026", name: { es: "Claude Code, Skills y Plugins", en: "Claude Code, Skills and Plugins" }, org: "Udemy" },
-      { year: "2026", name: { es: "AI Video School: Complete Beginner to Pro (Veo, Seedance, Kling)", en: "AI Video School: Complete Beginner to Pro (Veo, Seedance, Kling)" }, org: "Udemy" },
-      { year: "2025", name: { es: "Diseño creativo de UX/UI", en: "Creative UX/UI Design" }, org: "LCI Education Network" },
-      { year: "2023", name: { es: "Certificación en desarrollo Android con Kotlin", en: "Android Kotlin Development Certification" }, org: "Google Developers" },
+      { year: "2026", name: { es: "Claude Code, Skills y Plugins", en: "Claude Code, Skills and Plugins" }, org: "Udemy", course: true },
+      { year: "2026", name: { es: "AI Video School: Complete Beginner to Pro (Veo, Seedance, Kling)", en: "AI Video School: Complete Beginner to Pro (Veo, Seedance, Kling)" }, org: "Udemy", course: true },
+      { year: "2025", name: { es: "Diseño creativo de UX/UI", en: "Creative UX/UI Design" }, org: "LCI Education Network", course: true },
       { year: "2023", name: { es: "Especialización en ciberseguridad", en: "Cybersecurity Specialization" }, org: "UFidelitas" },
+      { year: "2023", name: { es: "Certificación en desarrollo Android con Kotlin", en: "Android Kotlin Development Certification" }, org: "Google Developers" },
       { year: "2018", name: { es: "Desarrollador certificado en Xamarin", en: "Certified Xamarin Developer" }, org: "Microsoft Developer Program" },
       { year: "2017", name: { es: "Certificación en desarrollo de aplicaciones móviles", en: "Certified Mobile Application Development" }, org: "ULACIT" },
       { year: "2013", name: { es: "Diplomado en programación de sistemas", en: "Diploma in Systems Programming" }, org: "Colegio Universitario de Cartago" }

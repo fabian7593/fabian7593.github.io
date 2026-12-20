@@ -90,7 +90,8 @@
   /* Sections in the menu, in page order. Videos stays out on purpose: the hero and the project cards link to it. */
   var NAV_IDS = [
     ['sobre-mi', 'about'], ['recorrido', 'process'], ['ia', 'ai'], ['proyectos', 'projects'],
-    ['experiencia', 'experience'], ['tecnologias', 'skills'], ['servicios', 'services'], ['contacto', 'contact']
+    ['experiencia', 'experience'], ['tecnologias', 'skills'], ['servicios', 'services'], ['formacion', 'education'],
+    ['contacto', 'contact']
   ];
   /* Profiles and contact: one list for the rail, the menu and the contact section. */
   var SOC = {
@@ -174,6 +175,10 @@
   function projectLinks(p, inSheet) {
     var url = linkOf(p), out = [];
     if (url) out.push('<a class="link" href="' + esc(url) + '"' + NEW_TAB + '>' + T(p.linkLabel || C.ui.project.open) + ' ↗</a>');
+    /* Extra links of the same project (e.g. a second tool), each with its own label. */
+    (p.links || []).forEach(function (l) {
+      out.push('<a class="link" href="' + esc(l.url) + '"' + NEW_TAB + '>' + T(l.label) + ' ↗</a>');
+    });
     if (p.more) out.push('<a class="link" href="' + esc(p.more.url) + '"' + (inSheet ? ' data-close' : '') + '>' + T(p.more.label) + ' ↓</a>');
     (p.videos || []).forEach(function (v) {
       out.push('<a class="link" href="' + yt(v.id) + '"' + NEW_TAB + '>' + T(v.label || C.ui.project.video) + ' ↗</a>');

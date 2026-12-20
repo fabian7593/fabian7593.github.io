@@ -47,6 +47,7 @@ window.CONTENT = {
       research: { es: "Investigaciones", en: "Research" },
       videos: { es: "Videos", en: "Videos" },
       services: { es: "Servicios", en: "Services" },
+      education: { es: "Formación", en: "Education" },
       about: { es: "Sobre mí", en: "About" },
       contact: { es: "Contacto", en: "Contact" },
       sections: { es: "Secciones", en: "Sections" },
@@ -536,18 +537,28 @@ window.CONTENT = {
       {
         kind: { es: "Código abierto", en: "Open source" },
         year: "2026",
-        name: "CRTaxes",
+        name: "CRTaxes + Cotizador",
         short: {
-          es: "Calculadora de impuestos para trabajadores independientes en Costa Rica.",
-          en: "A tax calculator for independent workers in Costa Rica."
+          es: "Herramientas de código abierto para independientes en Costa Rica: impuestos y cotizaciones.",
+          en: "Open-source tools for independent workers in Costa Rica: taxes and quotes."
         },
         text: {
           es: "Calculadora de impuestos de código abierto para trabajadores independientes en Costa Rica. Modela los tramos de la seguridad social, las bandas del impuesto sobre la renta y las reglas del IVA, con tipo de cambio en vivo y una referencia escrita de la legislación detrás de cada cálculo.",
           en: "An open-source tax calculator for independent workers in Costa Rica. It models social-security brackets, income-tax bands and VAT rules, with live exchange rates and a full written reference of the legislation behind each calculation."
         },
+        facts: [
+          {
+            es: "**Cotizador:** arma cotizaciones de software, video con IA y automatizaciones en 7 pasos, con cronograma y PDF para el cliente. Lee las reglas vigentes de CRTaxes para mostrar lo que queda después de renta y CCSS, y todo se queda en el navegador",
+            en: "**Cotizador:** builds quotes for software, AI video and AI automation in 7 steps, with a timeline and a PDF for the client. It reads CRTaxes' current rules to show what is left after income tax and social security, and everything stays in the browser"
+          }
+        ],
         url: "https://crtaxes.vercel.app",
-        linkLabel: "crtaxes.vercel.app",
-        shots: [{ src: "assets/shots/crtaxes-1.jpg", alt: { es: "CRTaxes: calculadora de impuestos para trabajadores independientes en Costa Rica", en: "CRTaxes: tax calculator for independent workers in Costa Rica" } }]
+        linkLabel: "CRTaxes",
+        links: [{ url: "https://fabian7593.github.io/cotizador/", label: "Cotizador" }],
+        shots: [
+          { src: "assets/shots/crtaxes-1.jpg", alt: { es: "CRTaxes: calculadora de impuestos para trabajadores independientes en Costa Rica", en: "CRTaxes: tax calculator for independent workers in Costa Rica" } },
+          { src: "assets/shots/cotizador-1.jpg", alt: { es: "Cotizador: cotización paso a paso con el total y lo que queda después de impuestos", en: "Cotizador: a step-by-step quote with the total and what is left after taxes" } }
+        ]
       }
     ]
   },

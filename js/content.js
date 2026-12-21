@@ -550,6 +550,10 @@ window.CONTENT = {
           {
             es: "**Cotizador:** arma cotizaciones de software, video con IA y automatizaciones en 7 pasos, con cronograma y PDF para el cliente. Lee las reglas vigentes de CRTaxes para mostrar lo que queda después de renta y CCSS, y todo se queda en el navegador",
             en: "**Cotizador:** builds quotes for software, AI video and AI automation in 7 steps, with a timeline and a PDF for the client. It reads CRTaxes' current rules to show what is left after income tax and social security, and everything stays in the browser"
+          },
+          {
+            es: "**Alcance claro:** define cuántas rondas de cambios incluye la cotización, qué cuenta como cambio y qué se cotiza aparte, con condiciones editables, y la presenta en 40 monedas con el tipo de cambio del día",
+            en: "**Clear scope:** sets how many change rounds the quote includes, what counts as a change and what is quoted separately, with editable terms, and presents it in 40 currencies at the day's exchange rate"
           }
         ],
         url: "https://crtaxes.vercel.app",

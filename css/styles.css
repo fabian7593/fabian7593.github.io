@@ -627,6 +627,7 @@ body.is-cv .social, body.is-cv .totop { display: none; }
 .pd__in { position: relative; max-height: calc(100vh - 32px); overflow-y: auto; padding: clamp(24px, 4vw, 44px); border-radius: 24px; }
 .pd__x { top: 14px; right: 14px; background: var(--tint); }
 .pd h3 { margin-top: 12px; font-size: clamp(28px, 4vw, 40px); line-height: 1.05; letter-spacing: -.04em; font-weight: 600; padding-right: 48px; }
+.pd .card__kind { padding-right: 48px; } /* room for the close button */
 .pd .card__lead { color: var(--accent-deep); }
 .pd__text { margin-top: 14px; font-size: 16.5px; line-height: 1.55; color: #3a3a3d; }
 .pd .card__stats span { color: var(--text-2); }

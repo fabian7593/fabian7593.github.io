@@ -401,6 +401,31 @@ window.CONTENT = {
         shots: [{ src: "assets/shots/tenshi-logo.jpg", alt: { es: "Logo de Tenshi", en: "Tenshi logo" }, logo: true }]
       },
       {
+        kind: { es: "Código abierto · Plugin para Claude y ChatGPT", en: "Open source · Plugin for Claude and ChatGPT" },
+        year: "2026",
+        name: "Cinematic Skills",
+        short: {
+          es: "20 skills para que Claude o ChatGPT hagan video animado con código, de tipografía a 3D realista.",
+          en: "20 skills that let Claude or ChatGPT make animated video with code, from typography to realistic 3D."
+        },
+        text: {
+          es: "Un plugin de código abierto con 20 skills: una por estilo de animación, más la música y un director que reparte la historia en escenas. Se pide el video en lenguaje normal y la IA lo programa, lo renderiza y lo revisa con el método de cada skill.",
+          en: "An open-source plugin with 20 skills: one per animation style, plus the music and a director that splits the story into scenes. You ask for the video in your own words and the AI codes it, renders it and checks it with the method in each skill."
+        },
+        facts: [
+          { es: "**18 estilos:** tipografía cinética, infografía, pixel art, dibujo animado, partículas, metal líquido, cine 2.5D, producto que se desarma y más", en: "**18 styles:** kinetic typography, infographics, pixel art, cartoon, particles, liquid metal, 2.5D cinema, exploded product views and more" },
+          { es: "Sale de una película de 5 min 56 s hecha con código y dirigida por mí: 10 680 cuadros y 6 h 51 min de render en un servidor sin tarjeta gráfica", en: "It comes from a 5 min 56 s film made in code under my direction: 10,680 frames and 6 h 51 min of rendering on a server with no graphics card" },
+          { es: "El mismo formato de skills sirve en Claude y en ChatGPT; la instalación se comprobó en Claude Code y en Codex", en: "The same skill format works in Claude and ChatGPT; installation was verified in Claude Code and in Codex" }
+        ],
+        stack: ["Claude Code", "Skills", "Plugins", "Three.js", "ISPC", "Blender"],
+        url: "https://github.com/fabian7593/cinematic-skills",
+        linkLabel: "GitHub",
+        shots: [
+          { src: "assets/shots/skills-1.jpg", alt: { es: "Los 18 estilos de la película hecha con código", en: "The 18 styles of the film made with code" } },
+          { src: "assets/shots/skills-2.jpg", alt: { es: "Tabla de estilos: para qué sirve cada uno, su skill y su tiempo de render", en: "Table of styles: what each one is for, its skill and its render time" } }
+        ]
+      },
+      {
         kind: { es: "Código abierto · Librería Android · Activa", en: "Open source · Android library · Active" },
         year: { es: "2022 – actual", en: "2022 – present" },
         name: "Wizard Player",
@@ -442,12 +467,13 @@ window.CONTENT = {
           en: "An interactive guide to AI video production, in three languages."
         },
         text: {
-          es: "Guía interactiva de producción de video con IA: un generador de prompts que mantiene la coherencia de personajes y lugares, y un laboratorio de cámara en 3D. En español, inglés y portugués.",
-          en: "An interactive guide to AI video production: a prompt generator that keeps characters and locations consistent, plus a 3D camera lab. In Spanish, English and Portuguese."
+          es: "Guía interactiva de producción de video con IA: un generador de prompts que mantiene la coherencia de personajes y lugares, un laboratorio de cámara en 3D y videos hechos con código en 18 estilos, con el prompt y la skill para hacer cada uno. En español, inglés y portugués.",
+          en: "An interactive guide to AI video production: a prompt generator that keeps characters and locations consistent, a 3D camera lab, and videos made with code in 18 styles, with the prompt and the skill to make each one. In Spanish, English and Portuguese."
         },
         url: "https://fabian7593.github.io/cinematic-helper/",
         linkLabel: { es: "Abrir la guía", en: "Open the guide" },
-        shots: [{ src: "assets/shots/cinematic-1.jpg", alt: { es: "Cinematic Helper: el lenguaje del cine explicado con animaciones 3D", en: "Cinematic Helper: the film language explained with 3D animations" } }]
+        shots: [{ src: "assets/shots/cinematic-1.jpg", alt: { es: "Cinematic Helper: el lenguaje del cine explicado con animaciones 3D", en: "Cinematic Helper: the film language explained with 3D animations" } },
+          { src: "assets/shots/cinematic-2.jpg", alt: { es: "Video hecho con código: cada estilo salta a su momento", en: "Video made with code: each style jumps to its moment" } }]
       },
       {
         kind: { es: "Código abierto · Librería Android · Deprecada", en: "Open source · Android library · Deprecated" },

@@ -395,8 +395,9 @@ window.CONTENT = {
           { es: "Guías de cada módulo, decisiones de arquitectura (ADR), ruta de aprendizaje y licencia Apache-2.0", en: "Guides for every module, architecture decision records (ADR), a learning path and the Apache-2.0 license" }
         ],
         stack: ["TypeScript", "Express 5", "TypeORM", "MariaDB", "Redis", "Agents", "RAG", "MCP"],
-        url: "https://github.com/fabian7593/Tenshi-Backend",
-        linkLabel: "GitHub",
+        url: "https://fabian7593.github.io/Tenshi-Website/",
+        linkLabel: { es: "Sitio web", en: "Website" },
+        links: [{ url: "https://github.com/fabian7593/Tenshi-Backend", label: "GitHub" }],
         shots: [{ src: "assets/shots/tenshi-logo.jpg", alt: { es: "Logo de Tenshi", en: "Tenshi logo" }, logo: true }]
       },
       {

@@ -68,6 +68,11 @@
   }
   var NEW_TAB = ' target="_blank" rel="noopener"';
   var yt = function (id) { return 'https://www.youtube.com/watch?v=' + encodeURIComponent(id); };
+  /* A YouTube thumbnail that cannot load (offline) is removed: the dark tile with the play mark stays. */
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (img && img.tagName === 'IMG' && img.parentNode && img.parentNode.classList.contains('video__thumb')) img.remove();
+  }, true);
   function chip(c) { return '<li>' + T(c) + '</li>'; }
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function between(v, a, b) { return a > b ? (a + b) / 2 : v < a ? a : v > b ? b : v; }
@@ -87,10 +92,10 @@
 
   function hasVideos() { return C.videos.items.length > 0; }
 
-  /* Sections in the menu, in page order. Videos stays out on purpose: the hero and the project cards link to it. */
+  /* Sections in the menu, in page order. */
   var NAV_IDS = [
     ['sobre-mi', 'about'], ['recorrido', 'process'], ['ia', 'ai'], ['proyectos', 'projects'],
-    ['experiencia', 'experience'], ['tecnologias', 'skills'], ['servicios', 'services'], ['formacion', 'education'],
+    ['experiencia', 'experience'], ['tecnologias', 'skills'], ['videos', 'videos'], ['servicios', 'services'], ['formacion', 'education'],
     ['contacto', 'contact']
   ];
   /* Profiles and contact: one list for the rail, the menu and the contact section. */
@@ -180,10 +185,25 @@
       out.push('<a class="link" href="' + esc(l.url) + '"' + NEW_TAB + '>' + T(l.label) + ' ↗</a>');
     });
     if (p.more) out.push('<a class="link" href="' + esc(p.more.url) + '"' + (inSheet ? ' data-close' : '') + '>' + T(p.more.label) + ' ↓</a>');
-    (p.videos || []).forEach(function (v) {
-      out.push('<a class="link" href="' + yt(v.id) + '"' + NEW_TAB + '>' + T(v.label || C.ui.project.video) + ' ↗</a>');
-    });
     return out.join('');
+  }
+
+  /* YouTube videos of a project: thumbnails that open YouTube in a new tab (nothing is embedded). */
+  function ytThumbs(list) {
+    if (!list || !list.length) return '';
+    return '<ul class="pvids">' + list.map(function (v) {
+      return '<li><a class="pvid" href="' + esc(yt(v.id)) + '"' + NEW_TAB + ' aria-label="' + T(C.ui.videos.watch) + ': ' + T(v.title) + '">' +
+        '<span class="video__thumb"><img loading="lazy" decoding="async" alt="" src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg"><i></i></span>' +
+        '<span class="pvid__t">' + T(v.title) + '</span></a></li>';
+    }).join('') + '</ul>';
+  }
+
+  /* The project's name, with its logo and slogan when it has them. */
+  function nameHTML(p, id) {
+    var h = '<h3' + (id ? ' id="' + id + '"' : '') + '>' + T(p.name) + '</h3>';
+    if (!p.logo && !p.slogan) return h;
+    return '<div class="brand">' + (p.logo ? '<img class="brand__logo" src="' + esc(p.logo) + '" alt="" width="64" height="64">' : '') +
+      '<div>' + h + (p.slogan ? '<p class="brand__slogan">' + T(p.slogan) + '</p>' : '') + '</div></div>';
   }
   var STACK_MAX = 3;    /* chips on a small card (one row); the sheet shows all of them */
 
@@ -227,7 +247,7 @@
     var leadHTML = '<article class="card card--lead reveal">' +
       '<div class="card__a">' +
         '<p class="card__kind">' + T(lead.kind) + (lead.year ? ' <span>' + T(lead.year) + '</span>' : '') + '</p>' +
-        '<h3>' + T(lead.name) + '</h3>' +
+        nameHTML(lead) +
         (lead.lead ? '<p class="card__lead">' + T(lead.lead) + '</p>' : '') +
         '<p class="card__text">' + T(lead.text) + '</p>' +
       '</div>' +
@@ -235,6 +255,7 @@
         (lead.stats ? '<ul class="card__stats">' + lead.stats.map(function (st) {
           return '<li><b>' + T(st.v) + '</b><span>' + T(st.k) + '</span></li>';
         }).join('') + '</ul>' : '') +
+        ytThumbs(lead.videos) +
         '<div class="card__foot">' + projectLinks(lead) + '<button type="button" class="card__more" data-d="0">' + T(U.details) + '</button></div>' +
       '</div>' + shotsHTML(lead, 0) + '</article>';
     var grid = P.slice(1).map(function (p, k) {
@@ -243,7 +264,7 @@
         '<div class="card__media">' + (p.shots && p.shots.length ? shotsHTML(p, i) : artHTML(p)) + '</div>' +
         '<div class="card__body">' +
           '<p class="card__kind"><b class="card__k" title="' + T(p.kind) + '">' + T(p.kind) + '</b>' + (p.year ? ' <span>' + T(p.year) + '</span>' : '') + '</p>' +
-          '<h3>' + T(p.name) + '</h3>' +
+          nameHTML(p) +
           '<p class="card__text">' + T(p.short) + '</p>' +
           (stack.length ? '<ul class="chips">' + stack.slice(0, STACK_MAX).map(chip).join('') +
             (stack.length > STACK_MAX ? '<li class="chips__n">+' + (stack.length - STACK_MAX) + '</li>' : '') + '</ul>' : '') +
@@ -264,11 +285,14 @@
   }
 
   /* Screenshots: on a small card the first one (with a counter); on the featured card and in the sheet, all of them. */
-  function shotsHTML(p, pi, all) {
-    if (!p.shots || !p.shots.length) return '';
-    var many = pi === 0 || all, list = many ? p.shots : p.shots.slice(0, 1), n = p.shots.length;
-    return '<div class="shots' + (pi === 0 && !all ? ' shots--lead' : '') + (all ? ' shots--sheet' : '') + '">' + list.map(function (sh, i) {
-      return '<button type="button" class="shot' + (sh.logo ? ' shot--logo' : '') + '" data-p="' + pi + '" data-i="' + i + '" aria-label="' + T(C.ui.shots.open) + ': ' + T(sh.alt) + '">' +
+  function shotsHTML(p, pi, all, phase) {
+    var items = (p.shots || []).map(function (sh, i) { return { sh: sh, i: i }; })
+      .filter(function (x) { return (x.sh.phase || '') === (phase || ''); });
+    if (!items.length) return '';
+    var many = pi === 0 || all, list = many ? items : items.slice(0, 1), n = items.length;
+    return '<div class="shots' + (pi === 0 && !all ? ' shots--lead' : '') + (all ? ' shots--sheet' : '') + '">' + list.map(function (x) {
+      var sh = x.sh;
+      return '<button type="button" class="shot' + (sh.logo ? ' shot--logo' : '') + '" data-p="' + pi + '" data-i="' + x.i + '" aria-label="' + T(C.ui.shots.open) + ': ' + T(sh.alt) + '">' +
         '<img loading="lazy" decoding="async" src="' + esc(sh.src) + '" alt="">' +
         (!many && n > 1 ? '<span class="shot__n">1 / ' + n + '</span>' : '') + '</button>';
     }).join('') + '</div>';
@@ -296,18 +320,31 @@
     d.innerHTML = '<div class="pd__in">' +
       '<button type="button" class="lb__b pd__x" data-close aria-label="' + T(C.ui.shots.close) + '">✕</button>' +
       '<p class="card__kind">' + T(p.kind) + (p.year ? ' <span>' + T(p.year) + '</span>' : '') + '</p>' +
-      '<h3 id="pdTitle">' + T(p.name) + '</h3>' +
+      nameHTML(p, 'pdTitle') +
       (p.lead ? '<p class="card__lead">' + T(p.lead) + '</p>' : '') +
       '<p class="pd__text">' + T(p.text) + '</p>' +
       (p.stats ? '<ul class="card__stats">' + p.stats.map(function (st) { return '<li><b>' + T(st.v) + '</b><span>' + T(st.k) + '</span></li>'; }).join('') + '</ul>' : '') +
       shotsHTML(p, i, true) +
+      (p.videos && p.videos.length ? '<h4 class="pd__h">' + T(U.videos) + '</h4>' + ytThumbs(p.videos) : '') +
       (p.facts ? '<ul class="card__facts">' + p.facts.map(function (f) { return '<li>' + rich(f) + '</li>'; }).join('') + '</ul>' : '') +
       (p.note ? '<p class="card__note">' + T(p.note) + '</p>' : '') +
       (p.stack ? '<ul class="chips">' + p.stack.map(chip).join('') + '</ul>' : '') +
+      processHTML(p, i) +
       '<div class="card__foot">' + projectLinks(p, true) + '</div>' +
     '</div>';
     if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', '');
     $('.pd__x', d).focus();
+  }
+
+  /* The road to the current version (only some projects have one): text, facts, earlier shots and videos. */
+  function processHTML(p, i) {
+    var x = p.process;
+    if (!x) return '';
+    return '<section class="pd__proc"><h4 class="pd__h">' + T(x.title) + '</h4>' +
+      (x.text ? '<p class="pd__text">' + T(x.text) + '</p>' : '') +
+      shotsHTML(p, i, true, 'process') + ytThumbs(x.videos) +
+      (x.facts ? '<ul class="card__facts">' + x.facts.map(function (f) { return '<li>' + rich(f) + '</li>'; }).join('') + '</ul>' : '') +
+      '</section>';
   }
 
   /* The viewer: a native <dialog>, so Escape and focus handling come from the browser. */
@@ -365,23 +402,25 @@
       $('video', box).setAttribute('aria-label', t(r.title));
     }
     $('#videos').hidden = !hasVideos() && !r;
-    $('#videoList').innerHTML = C.videos.items.map(function (x) {
-      var url = x.url || yt(x.id);
-      return '<article class="video reveal">' +
-        '<a class="video__thumb" href="' + esc(url) + '"' + NEW_TAB + ' aria-label="' + T(C.ui.videos.watch) + ': ' + T(x.title) + '">' +
-          (x.id ? '<img loading="lazy" decoding="async" alt="" src="https://i.ytimg.com/vi/' + encodeURIComponent(x.id) + '/hqdefault.jpg">' : '') +
-          '<i></i></a>' +
-        (x.kind ? '<p class="video__kind">' + T(x.kind) + '</p>' : '') +
-        '<h3><a href="' + esc(url) + '"' + NEW_TAB + '>' + T(x.title) + '</a></h3></article>';
-    }).join('');
-    /* If a thumbnail cannot load (offline), drop it: the dark tile with the play mark stays. */
-    $$('.video__thumb img').forEach(function (img) {
-      img.addEventListener('error', function () { img.remove(); });
-    });
-    var ch = $('#videoChannel');
-    ch.href = C.links.youtube || '#';
-    ch.textContent = t(C.ui.videos.channel) + ' ↗';
-    ch.parentNode.hidden = !C.links.youtube;
+    /* Each video plays on the page. On a language change only the words change, so a video that is playing keeps going. */
+    var list = $('#videoList'), V = C.videos.items;
+    var meta = function (x) {
+      return (x.kind ? '<p class="video__kind">' + T(x.kind) + '</p>' : '') + '<h3>' + T(x.title) + '</h3>' +
+        (x.text ? '<p class="video__text">' + T(x.text) + '</p>' : '') +
+        (x.link ? '<p class="video__more"><a class="link" href="' + esc(x.link.url) + '"' + NEW_TAB + '>' + T(x.link.label) + ' ↗</a></p>' : '');
+    };
+    if ($$('.video', list).length === V.length) {
+      $$('.video', list).forEach(function (el, k) {
+        $('.video__meta', el).innerHTML = meta(V[k]);
+        $('video', el).setAttribute('aria-label', t(V[k].title));
+      });
+    } else {
+      list.innerHTML = V.map(function (x) {
+        return '<article class="video reveal">' +
+          '<video controls playsinline preload="none" poster="' + esc(x.poster) + '" src="' + esc(x.src) + '" aria-label="' + T(x.title) + '"></video>' +
+          '<div class="video__meta">' + meta(x) + '</div></article>';
+      }).join('');
+    }
   }
 
   function renderServices() {
@@ -1083,7 +1122,6 @@
 
   function renderAll() {
     safe('renderStatic', renderStatic);
-    safe('renderNav', renderNav);
     safe('renderHero', renderHero);
     safe('renderHood', renderHood);
     safe('renderExperience', renderExperience);
@@ -1091,6 +1129,7 @@
     safe('renderProjects', renderProjects);
     safe('countUp', countUp);
     safe('renderLists', renderLists);
+    safe('renderNav', renderNav);           /* after the lists: the menu leaves out sections that are hidden */
     safe('renderServices', renderServices);
     safe('renderAbout', renderAbout);
     safe('renderContact', renderContact);

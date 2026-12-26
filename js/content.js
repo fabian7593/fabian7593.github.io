@@ -58,11 +58,11 @@ window.CONTENT = {
     project: {
       open: { es: "Abrir", en: "Open" },
       details: { es: "Ver detalles", en: "Details" },
-      video: { es: "Video", en: "Video" }
+      video: { es: "Video", en: "Video" },
+      videos: { es: "Videos", en: "Videos" }
     },
     videos: {
-      watch: { es: "Ver en YouTube", en: "Watch on YouTube" },
-      channel: { es: "Canal en YouTube", en: "YouTube channel" }
+      watch: { es: "Ver en YouTube", en: "Watch on YouTube" }
     },
     cv: {
       print: { es: "Imprimir o guardar como PDF", en: "Print or save as PDF" },
@@ -309,7 +309,10 @@ window.CONTENT = {
      project only if it has something public to show: a repository, a site or
      a video. Fields: kind, year, name (the project's own name), short
      (one line for the Quick view), text, stats, facts, note, stack, and links:
-     `url` + `linkLabel`, `linkKey` (a key of `links`), `videos` (YouTube ids).
+     `url` + `linkLabel`, `linkKey` (a key of `links`), `links` (extra links).
+     Optional: `logo` + `slogan` (shown next to the name), `videos` (YouTube
+     ids with a title, shown as thumbnails) and `process` (title, text, facts,
+     videos, plus the shots marked `phase: "process"`), shown in the sheet.
   ------------------------------------------------------------------ */
   projects: {
     title: { es: "Proyectos.", en: "Projects." },
@@ -322,6 +325,11 @@ window.CONTENT = {
         kind: { es: "Producto propio · SaaS multi-tenant white label", en: "Own product · White-label multi-tenant SaaS" },
         year: { es: "2024 – actual", en: "2024 – present" },
         name: "Vortex",
+        logo: "assets/vortex-logo.png",
+        slogan: {
+          es: "Tecnología de streaming para organizaciones dueñas de su contenido.",
+          en: "Streaming technology for organizations that own their content."
+        },
         lead: {
           es: "Mi proyecto principal: lo diseñé, lo construí y lo opero solo desde 2024, y está en producción con su primer cliente. Hoy lo desarrollo con agentes de IA, bajo mi dirección.",
           en: "My main project: I designed it, built it and have run it on my own since 2024, and it is in production with its first client. Today I build it with AI agents, under my direction."
@@ -356,7 +364,12 @@ window.CONTENT = {
         stack: ["TypeScript", "Node.js", "Tenshi", "Next.js", "Kotlin", "Jetpack Compose", "NGINX", "PM2"],
         url: "https://www.vortexvip.org/",
         linkLabel: "vortexvip.org",
-        more: { url: "#videos", label: { es: "Ver los videos", en: "Watch the videos" } },
+        links: [{ url: "https://www.youtube.com/@VortexVIP-r8z", label: "YouTube" }],
+        /* YouTube videos of the project: thumbnails that open YouTube (nothing is embedded) */
+        videos: [
+          { id: "ddxbi4hFlpw", title: { es: "Qué es Vortex y cómo funciona", en: "What Vortex is and how it works (in Spanish)" } },
+          { id: "g5cmZnBCBkQ", title: { es: "La consola del administrador", en: "The administrator console (in Spanish)" } }
+        ],
         shots: [
           { src: "assets/shots/vortex-1.jpg", alt: { es: "Sitio de Vortex: lance su propio servicio de streaming", en: "Vortex website: launch your own streaming service" } },
           { src: "assets/shots/vortex-2.jpg", alt: { es: "Apps con la marca del cliente en televisor, laptop, teléfono y tableta", en: "Branded apps on TV, laptop, phone and tablet" } }
@@ -526,40 +539,64 @@ window.CONTENT = {
         }
       },
       {
-        kind: { es: "Proyecto audiovisual · Animación 3D con IA", en: "Audiovisual project · 3D animation with AI" },
-        year: { es: "Próximamente", en: "Coming soon" },
+        kind: { es: "Proyecto audiovisual · Animación 2.5D con IA", en: "Audiovisual project · 2.5D animation with AI" },
+        year: { es: "2026 – actual", en: "2026 – present" },
         name: { es: "Las aventuras de Ari y Orbi", en: "The Adventures of Ari and Orbi" },
         short: {
-          es: "Serie animada de ciencia hecha con mi estudio de animación con IA: skills de Claude Code, Blender y VRoid, del guion al episodio terminado.",
-          en: "An animated science series made with my AI animation studio: Claude Code skills, Blender and VRoid, from the script to the finished episode."
+          es: "Serie animada de ciencia para niños, hecha con mi estudio de animación con IA: cada cuadro lo dibuja código, en un estilo 2.5D pintado.",
+          en: "An animated science series for kids, made with my AI animation studio: every frame is drawn by code, in a painted 2.5D style."
         },
         text: {
-          es: "Un proyecto audiovisual: una serie animada de ciencia para niños, producida en un estudio de animación con IA que construí. Todo se hace con código: Blender 5 y personajes de VRoid para el 3D, Python con skia y numpy para el 2D, voces con ElevenLabs y música con Suno. Seis skills de Claude Code guardan el proceso completo, y yo apruebo cada etapa antes de seguir.",
-          en: "An audiovisual project: an animated science series for kids, produced in an AI animation studio I built. Everything is made in code: Blender 5 and VRoid characters for 3D, Python with skia and numpy for 2D, voices with ElevenLabs and music with Suno. Six Claude Code skills hold the whole process, and I approve each stage before it moves on."
+          es: "Una serie animada de ciencia para niños de 7 a 14 años y sus familias. El estilo oficial es 2.5D pintado: cada personaje y cada objeto es un modelo con volumen, hay parallax en todas las tomas y lo dibuja una página web que se filma cuadro por cuadro, sin Blender. Un plugin de Claude Code lleva el proceso completo: busca en la biblioteca, crea lo que falta y lo enseña girando en 360°, propone el guion y las tomas, arma la escena, la revisa y entrega el borrador. Yo apruebo cada etapa.",
+          en: "An animated science series for kids aged 7 to 14 and their families. The official style is painted 2.5D: every character and object is a model with volume, every shot has parallax, and it is drawn by a web page filmed frame by frame, with no Blender. A Claude Code plugin runs the whole process: it searches the library, creates what is missing and shows it turning 360°, proposes the script and the shots, builds the scene, reviews it and delivers the draft. I approve every stage."
         },
         facts: [
-          { es: "10 etapas con puntos de aprobación: guion, voces, tiempos medidos de la voz, look, escenas, clips de aprobación, render por bloques, acabado, QA y entrega", en: "10 stages with approval gates: script, voices, measured voice timing, look, scenes, approval clips, block rendering, finishing, QA and delivery" },
-          { es: "QA automático antes de mandar cualquier clip: fotosensibilidad por zonas (WCAG 2.3.1), sonoridad a −14 LUFS y detección de parpadeo", en: "Automated QA before any clip goes out: zone-based photosensitivity (WCAG 2.3.1), loudness at −14 LUFS and flicker detection" },
-          { es: "Crítica independiente: un subagente que no vio el proceso revisa cuadros reales con una rúbrica", en: "Independent critique: a sub-agent that did not see the process reviews real frames against a rubric" },
-          { es: "Ari, la protagonista en 3D estilo anime, se creó en VRoid Studio (modelo VRM), se viste en Blender y se anima con esqueletos y movimientos de Mixamo", en: "Ari, the anime-style 3D lead, was created in VRoid Studio (VRM model), is dressed in Blender and animated with Mixamo rigs and motions" },
-          { es: "Blender controlado por MCP para armar, posar e iluminar las escenas", en: "Blender driven through MCP to build, pose and light the scenes" },
-          { es: "Los personajes con esqueleto, las naves y los escenarios también sirven como base para crear videojuegos", en: "The rigged characters, ships and sets also work as a base for building video games" },
-          { es: "Primer episodio: próximamente", en: "First episode: coming soon" }
+          { es: "**Estilo oficial: 2.5D pintado**, elegido después de probar 16 estilos entre noviembre y diciembre de 2026", en: "**Official style: painted 2.5D**, chosen after testing 16 styles between November and December 2026" },
+          { es: "Motor propio en JavaScript: cámara, luz, volumen, parallax y desenfoque de movimiento, dibujados en Canvas y filmados con Chrome", en: "Its own JavaScript engine: camera, light, volume, parallax and motion blur, drawn on Canvas and filmed with Chrome" },
+          { es: "Biblioteca de assets oficiales: personajes, naves, objetos, fondos y sonidos, cada uno con su ficha, su hoja de ángulos y su video de 360°", en: "A library of official assets: characters, ships, objects, backgrounds and sounds, each with its sheet, its angle chart and its 360° video" },
+          { es: "Control de calidad medido antes de entregar: cero parpadeo, como máximo 3 destellos por segundo y nada que atraviese a nada", en: "Quality checks measured before delivery: zero flicker, at most 3 flashes per second and nothing passing through anything" },
+          { es: "Borradores a 480p para gastar menos; la versión Full HD se hace al final", en: "Drafts at 480p to spend less; the Full HD version is made at the end" },
+          { es: "Listos: el intro de la serie y el capítulo 1, «¿Hay otra Tierra?», con su prólogo «El gran despegue»", en: "Done: the series intro and chapter 1, \"Is there another Earth?\", with its prologue \"The great launch\"" }
         ],
         note: {
-          es: "Las capturas son escenas en proceso del episodio 1.",
-          en: "The screenshots are work-in-progress scenes from episode 1."
+          es: "Las imágenes de arriba son del estilo actual; las del proceso, de los estilos que se probaron antes.",
+          en: "The images above are in the current style; the ones in the process, in the styles tested before."
         },
-        stack: ["Claude Code", "Blender", "VRoid", "Python", "MCP", "ElevenLabs", "Suno"],
+        stack: ["Claude Code", "JavaScript", "Canvas", "Python", "ffmpeg", "Suno"],
         shots: [
-          { src: "assets/shots/ari-1.jpg", alt: { es: "Ari, la protagonista, a bordo de la nave ALPHA-777 (Blender 5)", en: "Ari, the lead character, aboard the ALPHA-777 (Blender 5)" } },
-          { src: "assets/shots/ari-ficha.jpg", alt: { es: "Ficha del personaje en VRoid: cuatro vestuarios en cuatro vistas", en: "VRoid character sheet: four outfits in four views" } },
-          { src: "assets/shots/ari-astronauta.jpg", alt: { es: "Ari con el traje de lanzamiento, lista para la escena", en: "Ari in her launch suit, ready for the scene" } },
-          { src: "assets/shots/ari-orbi.jpg", alt: { es: "ORBI, el compañero de Ari, modelado con código", en: "ORBI, Ari's companion, modeled in code" } },
-          { src: "assets/shots/ari-reactor.jpg", alt: { es: "La sala del reactor de la nave", en: "The ship's reactor room" } },
-          { src: "assets/shots/ari-despegue.jpg", alt: { es: "El despegue visto desde abajo, con luz de cine", en: "The launch seen from below, with film lighting" } },
-          { src: "assets/shots/ari-estacion.jpg", alt: { es: "La estación espacial sobre la Tierra, con el cielo calculado para la fecha real", en: "The space station above Earth, with the sky computed for the real date" } }
-        ]
+          { src: "assets/shots/ari-intro.jpg", alt: { es: "Portada del intro: Ari, ORBI y la nave ALPHA-777 en el estilo 2.5D pintado", en: "Intro cover: Ari, ORBI and the ALPHA-777 in the painted 2.5D style" } },
+          { src: "assets/shots/ari-cap1.jpg", alt: { es: "Capítulo 1: «¿Hay otra Tierra?»", en: "Chapter 1: \"Is there another Earth?\"" } },
+          { src: "assets/shots/ari-prologo.jpg", alt: { es: "Prólogo del capítulo 1: «El gran despegue»", en: "Chapter 1 prologue: \"The great launch\"" } },
+          { src: "assets/shots/ari-360.jpg", alt: { es: "Ari en 2.5D vista desde 8 ángulos, con el traje de vuelo y el traje espacial", en: "2.5D Ari seen from 8 angles, in her flight suit and her space suit" } },
+          { src: "assets/shots/ari-volumen.jpg", alt: { es: "El dibujo aprobado de Ari y el mismo dibujo con volumen", en: "Ari's approved drawing and the same drawing with volume" } },
+          { src: "assets/shots/ari-estilos.jpg", phase: "process", alt: { es: "Prueba de estilos: la misma toma en 3D con Blender, 2D con contornos, 2D pintado y 2.5D, el estilo oficial", en: "Style test: the same shot in 3D with Blender, 2D with outlines, painted 2D and 2.5D, the official style" } },
+          { src: "assets/shots/ari-3d-intro.jpg", phase: "process", alt: { es: "Prueba de estilo 3D: el intro hecho en Blender", en: "3D style test: the intro made in Blender" } },
+          { src: "assets/shots/ari-1.jpg", phase: "process", alt: { es: "Prueba de estilo 3D: Ari a bordo de la nave ALPHA-777 (Blender 5)", en: "3D style test: Ari aboard the ALPHA-777 (Blender 5)" } },
+          { src: "assets/shots/ari-ficha.jpg", phase: "process", alt: { es: "Prueba de estilo 3D: ficha de Ari en VRoid, cuatro vestuarios en cuatro vistas", en: "3D style test: Ari's VRoid character sheet, four outfits in four views" } },
+          { src: "assets/shots/ari-astronauta.jpg", phase: "process", alt: { es: "Prueba de estilo 3D: Ari con el traje de lanzamiento", en: "3D style test: Ari in her launch suit" } },
+          { src: "assets/shots/ari-orbi.jpg", phase: "process", alt: { es: "Prueba de estilo 3D: ORBI, el compañero de Ari, modelado con código", en: "3D style test: ORBI, Ari's companion, modeled in code" } },
+          { src: "assets/shots/ari-reactor.jpg", phase: "process", alt: { es: "Prueba de estilo 3D: la sala del reactor de la nave", en: "3D style test: the ship's reactor room" } },
+          { src: "assets/shots/ari-despegue.jpg", phase: "process", alt: { es: "Prueba de estilo 3D: el despegue visto desde abajo, con luz de cine", en: "3D style test: the launch seen from below, with film lighting" } },
+          { src: "assets/shots/ari-estacion.jpg", phase: "process", alt: { es: "Prueba de estilo 3D: la estación espacial sobre la Tierra, con el cielo calculado para la fecha real", en: "3D style test: the space station above Earth, with the sky computed for the real date" } }
+        ],
+        /* The road to the official style: shown in the sheet under its own heading, with the shots marked phase: "process" */
+        process: {
+          title: { es: "El proceso: pruebas de estilo", en: "The process: style tests" },
+          text: {
+            es: "Antes de elegir el estilo probé 16. Empecé con 2D por código en el episodio de Interstellar y terminé con 3D completo en Blender, con Ari hecha en VRoid: el intro y la primera parte del capítulo 1 quedaron aprobados en ese estilo. Lo cambié por el 2.5D pintado porque llama más la atención de los niños.",
+            en: "Before choosing the style I tested 16. I started with 2D in code in the Interstellar episode and ended with full 3D in Blender, with Ari made in VRoid: the intro and the first part of chapter 1 were approved in that style. I switched to painted 2.5D because it catches kids' attention more."
+          },
+          facts: [
+            { es: "Estudio de animación 3D con 6 skills de Claude Code y 10 etapas con puntos de aprobación: guion, voces, tiempos medidos de la voz, look, escenas, clips de aprobación, render por bloques, acabado, QA y entrega", en: "A 3D animation studio with 6 Claude Code skills and 10 stages with approval gates: script, voices, measured voice timing, look, scenes, approval clips, block rendering, finishing, QA and delivery" },
+            { es: "Ari en 3D estilo anime, creada en VRoid Studio (modelo VRM), vestida en Blender y animada con esqueletos y movimientos de Mixamo", en: "An anime-style 3D Ari, created in VRoid Studio (VRM model), dressed in Blender and animated with Mixamo rigs and motions" },
+            { es: "Blender controlado por MCP para armar, posar e iluminar las escenas", en: "Blender driven through MCP to build, pose and light the scenes" },
+            { es: "QA automático de cada clip: fotosensibilidad por zonas (WCAG 2.3.1), sonoridad a −14 LUFS y detección de parpadeo", en: "Automated QA of every clip: zone-based photosensitivity (WCAG 2.3.1), loudness at −14 LUFS and flicker detection" },
+            { es: "Crítica independiente: un subagente que no vio el proceso revisa cuadros reales con una rúbrica", en: "Independent critique: a sub-agent that did not see the process reviews real frames against a rubric" }
+          ],
+          videos: [
+            { id: "796_B60m0cw", title: { es: "¿Interstellar es ciencia real? (2D por código)", en: "Is Interstellar real science? (2D in code, in Spanish)" } }
+          ]
+        }
       },
       {
         kind: { es: "Código abierto", en: "Open source" },
@@ -596,8 +633,8 @@ window.CONTENT = {
 
   /* ------------------------------------------------------------------
      Research: hidden while `items` is empty.
-     Videos: each item is a YouTube id; the page shows its thumbnail and a
-     link that opens YouTube.
+     Videos I made: the reel (content-ai.js) and then each item, played
+     right on the page from its own file.
   ------------------------------------------------------------------ */
   research: {
     title: { es: "Investigaciones.", en: "Research." },
@@ -605,23 +642,32 @@ window.CONTENT = {
     items: []
   },
   videos: {
-    title: { es: "Videos.", en: "Videos." },
-    sub: { es: "Videos profesionales que puedo producir.", en: "Professional videos I can produce." },
+    title: { es: "Videos creados por mí.", en: "Videos I made." },
+    sub: { es: "Del guion al render final.", en: "From the script to the final render." },
+    /* Each video plays here, from its own file (the reel above them is in content-ai.js).
+       src: the video file, poster: the picture before it plays, link: where to see more. */
     items: [
       {
-        id: "ddxbi4hFlpw",
-        kind: { es: "Explicativo de producto", en: "Product explainer" },
-        title: "Qué es Vortex y cómo funciona? Tu propio servicio de streaming"
+        src: "https://fabian7593.github.io/cinematic-helper/videos/codigo/un_pixel.mp4",
+        poster: "assets/video-un-pixel.jpg",
+        kind: { es: "Animación con código · 5:56", en: "Animation made with code · 5:56" },
+        title: { es: "Un píxel: 18 estilos", en: "One pixel: 18 styles" },
+        text: {
+          es: "Un punto de luz atraviesa 18 maneras de animar, de la tipografía cinética a una toma macro fotorrealista. Claude Opus 5.6 escribió el código que dibuja cada uno de los 10 680 cuadros: sin modelos de imagen ni de video.",
+          en: "A point of light travels through 18 ways to animate, from kinetic type to a photorealistic macro shot. Claude Opus 5.6 wrote the code that draws each of the 10,680 frames: no image or video model."
+        },
+        link: { url: "https://fabian7593.github.io/cinematic-helper/#videos-codigo", label: { es: "Los 18 estilos y sus skills", en: "The 18 styles and their skills" } }
       },
       {
-        id: "g5cmZnBCBkQ",
-        kind: { es: "Recorrido de producto", en: "Product walkthrough" },
-        title: "La consola del administrador de Vortex: todo tu streaming en un lugar"
-      },
-      {
-        id: "796_B60m0cw",
-        kind: { es: "Divulgación animada", en: "Animated educational video" },
-        title: "¿Interstellar es ciencia real? Agujeros negros y viajes en el tiempo | Ari y Orbi"
+        src: "https://fabian7593.github.io/cinematic-helper/videos/completo.mp4?v=2",
+        poster: "assets/video-7-herramientas.jpg",
+        kind: { es: "Comparativa · 7 versiones", en: "Comparison · 7 versions" },
+        title: { es: "La misma escena en 7 herramientas", en: "The same scene in 7 tools" },
+        text: {
+          es: "Una escena de 27,5 s hecha 7 veces por agentes de Claude Code, cada vez con otra herramienta: Canvas, Three.js, Remotion y Blender, en 2D y en 3D. Cuánto tardó y gastó cada una, y cuál conviene según el uso.",
+          en: "A 27.5-second scene made 7 times by Claude Code agents, each time with a different tool: Canvas, Three.js, Remotion and Blender, in 2D and 3D. How long each one took, what it cost, and which one fits each use."
+        },
+        link: { url: "https://fabian7593.github.io/cinematic-helper/#videos", label: { es: "Las 7 versiones, con tiempos y costos", en: "The 7 versions, with times and costs" } }
       }
     ]
   },
@@ -926,8 +972,8 @@ window.CONTENT = {
         en: "A fintech app with 32,000+ downloads and banking apps with 220,000+ cumulative downloads."
       },
       {
-        es: "Las aventuras de Ari y Orbi: estudio de animación con IA hecho con código (6 skills de Claude Code, Blender, VRoid): 10 etapas con aprobación y QA automático; primer episodio próximamente.",
-        en: "The Adventures of Ari and Orbi: AI animation studio built in code (6 Claude Code skills, Blender, VRoid): 10 stages with approval gates and automated QA; first episode coming soon."
+        es: "Las aventuras de Ari y Orbi: serie animada de ciencia dibujada con código en 2.5D, con un plugin de Claude Code que lleva el proceso del guion a la entrega; antes probé 16 estilos, incluido 3D completo en Blender.",
+        en: "The Adventures of Ari and Orbi: an animated science series drawn in code in 2.5D, with a Claude Code plugin that runs the process from script to delivery; before that I tested 16 styles, including full 3D in Blender."
       }
     ]
   }

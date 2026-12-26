@@ -127,11 +127,25 @@ Copy this into `projects.items` in `content.js`. Only `kind`, `name` and `short`
 
 ### Add a video
 
-Only the YouTube id is needed (what comes after `v=` in the address):
+**In "Videos I made"** (`videos.items` in `js/content.js`): the video plays on the page from its own file.
 
 ```js
-{ id: "796_B60m0cw", kind: { es: "Divulgación", en: "Explainer" }, title: "Video title" },
+{
+  src: "https://…/my-video.mp4", poster: "assets/my-video.jpg",
+  kind: { es: "Animación · 1:30", en: "Animation · 1:30" },
+  title: { es: "Título", en: "Title" },
+  text: { es: "Una o dos líneas.", en: "One or two lines." },
+  link: { url: "https://…", label: { es: "Ver más", en: "See more" } }
+},
 ```
+
+**Inside a project** (its `videos` list): only the YouTube id is needed (what comes after `v=` in the address). The card or its sheet shows the thumbnail, which opens YouTube.
+
+```js
+videos: [ { id: "796_B60m0cw", title: { es: "Título", en: "Title" } } ],
+```
+
+A project can also have a `logo` and a `slogan` (shown next to its name), and a `process` block (title, text, facts, videos) for the road to its current version: its screenshots are the ones marked `phase: "process"`.
 
 ---
 

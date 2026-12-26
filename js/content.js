@@ -661,7 +661,7 @@ window.CONTENT = {
       {
         src: "https://fabian7593.github.io/cinematic-helper/videos/completo.mp4?v=2",
         poster: "assets/video-7-herramientas.jpg",
-        kind: { es: "Comparativa · 7 versiones", en: "Comparison · 7 versions" },
+        kind: { es: "Comparativa · 7 versiones · 5:32", en: "Comparison · 7 versions · 5:32" },
         title: { es: "La misma escena en 7 herramientas", en: "The same scene in 7 tools" },
         text: {
           es: "Una escena de 27,5 s hecha 7 veces por agentes de Claude Code, cada vez con otra herramienta: Canvas, Three.js, Remotion y Blender, en 2D y en 3D. Cuánto tardó y gastó cada una, y cuál conviene según el uso.",

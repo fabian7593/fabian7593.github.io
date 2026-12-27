@@ -68,6 +68,22 @@
   }
   var NEW_TAB = ' target="_blank" rel="noopener"';
   var yt = function (id) { return 'https://www.youtube.com/watch?v=' + encodeURIComponent(id); };
+  /* A YouTube video that plays on the page: first its picture and a play button; the YouTube player
+     loads only when the visitor taps play (from youtube-nocookie.com, so nothing loads before that). */
+  function ytBox(id, poster, label) {
+    return '<div class="ytv" data-yt="' + esc(id) + '"><button type="button" class="ytv__b" aria-label="' + T(C.ui.videos.play) + ': ' + esc(label) + '">' +
+      '<img loading="lazy" decoding="async" src="' + esc(poster) + '" alt=""><span class="ytv__i" aria-hidden="true"></span></button></div>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ytv__b');
+    if (!b) return;
+    var box = b.parentNode, f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(box.dataset.yt) + '?autoplay=1&rel=0&playsinline=1';
+    f.title = b.getAttribute('aria-label');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    box.replaceChildren(f);
+  });
   /* A YouTube thumbnail that cannot load (offline) is removed: the dark tile with the play mark stays. */
   document.addEventListener('error', function (e) {
     var img = e.target;
@@ -396,10 +412,8 @@
     box.hidden = !r;
     if (r) {
       var txt = '<p class="video__kind">' + T(r.kind) + '</p><h3>' + T(r.title) + '</h3><p>' + T(r.text) + '</p>';
-      if ($('video', box)) $('.reel__t', box).innerHTML = txt;   /* keep the player (and its position) when the language changes */
-      else box.innerHTML = '<div class="reel__t">' + txt + '</div><video controls playsinline preload="none" poster="' + esc(r.poster) +
-        '" src="' + esc(r.src) + '"></video>';
-      $('video', box).setAttribute('aria-label', t(r.title));
+      if ($('.ytv', box)) $('.reel__t', box).innerHTML = txt;   /* keep the player (and its position) when the language changes */
+      else box.innerHTML = '<div class="reel__t">' + txt + '</div>' + ytBox(r.yt, r.poster, t(r.title));
     }
     $('#videos').hidden = !hasVideos() && !r;
     /* Each video plays on the page. On a language change only the words change, so a video that is playing keeps going. */
@@ -410,15 +424,10 @@
         (x.link ? '<p class="video__more"><a class="link" href="' + esc(x.link.url) + '"' + NEW_TAB + '>' + T(x.link.label) + ' ↗</a></p>' : '');
     };
     if ($$('.video', list).length === V.length) {
-      $$('.video', list).forEach(function (el, k) {
-        $('.video__meta', el).innerHTML = meta(V[k]);
-        $('video', el).setAttribute('aria-label', t(V[k].title));
-      });
+      $$('.video', list).forEach(function (el, k) { $('.video__meta', el).innerHTML = meta(V[k]); });
     } else {
       list.innerHTML = V.map(function (x) {
-        return '<article class="video reveal">' +
-          '<video controls playsinline preload="none" poster="' + esc(x.poster) + '" src="' + esc(x.src) + '" aria-label="' + T(x.title) + '"></video>' +
-          '<div class="video__meta">' + meta(x) + '</div></article>';
+        return '<article class="video reveal">' + ytBox(x.yt, x.poster, t(x.title)) + '<div class="video__meta">' + meta(x) + '</div></article>';
       }).join('');
     }
   }

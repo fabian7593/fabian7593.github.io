@@ -62,7 +62,8 @@ window.CONTENT = {
       videos: { es: "Videos", en: "Videos" }
     },
     videos: {
-      watch: { es: "Ver en YouTube", en: "Watch on YouTube" }
+      watch: { es: "Ver en YouTube", en: "Watch on YouTube" },
+      play: { es: "Reproducir", en: "Play" }
     },
     cv: {
       print: { es: "Imprimir o guardar como PDF", en: "Print or save as PDF" },
@@ -642,8 +643,8 @@ window.CONTENT = {
 
   /* ------------------------------------------------------------------
      Research: hidden while `items` is empty.
-     Videos I made: the reel (content-ai.js) and then each item, played
-     right on the page from its own file.
+     Videos I made: the reel (content-ai.js) and then each item. All are on
+     YouTube and play right on the page.
   ------------------------------------------------------------------ */
   research: {
     title: { es: "Investigaciones.", en: "Research." },
@@ -653,11 +654,11 @@ window.CONTENT = {
   videos: {
     title: { es: "Videos creados por mí.", en: "Videos I made." },
     sub: { es: "Del guion al render final.", en: "From the script to the final render." },
-    /* Each video plays here, from its own file (the reel above them is in content-ai.js).
-       src: the video file, poster: the picture before it plays, link: where to see more. */
+    /* Each video is on YouTube and plays right here (the reel above them is in content-ai.js).
+       yt: the YouTube id, poster: the picture before it plays, link: where to see more. */
     items: [
       {
-        src: "https://fabian7593.github.io/cinematic-helper/videos/codigo/un_pixel.mp4",
+        yt: "gK1CB1qC6CE",
         poster: "assets/video-un-pixel.jpg",
         kind: { es: "Animación con código · 5:56", en: "Animation made with code · 5:56" },
         title: { es: "Un píxel: 18 estilos", en: "One pixel: 18 styles" },
@@ -668,7 +669,7 @@ window.CONTENT = {
         link: { url: "https://fabian7593.github.io/cinematic-helper/#videos-codigo", label: { es: "Los 18 estilos y sus skills", en: "The 18 styles and their skills" } }
       },
       {
-        src: "https://fabian7593.github.io/cinematic-helper/videos/completo.mp4?v=2",
+        yt: "BedxYQghHCY",
         poster: "assets/video-7-herramientas.jpg",
         kind: { es: "Comparativa · 7 versiones · 5:32", en: "Comparison · 7 versions · 5:32" },
         title: { es: "La misma escena en 7 herramientas", en: "The same scene in 7 tools" },

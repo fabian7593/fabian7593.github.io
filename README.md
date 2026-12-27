@@ -52,7 +52,7 @@ assets/
   cv/                 the PDF resumes (EN and ES) behind the "Resume" button
   shots/              screenshots and logos for the project cards
   foto-*.jpg          the two photos in About
-  reel.mp4            the 20-second intro video (+ reel-poster.jpg)
+  reel.mp4            the 20-second intro video (also on YouTube; the page plays it from there) + reel-poster.jpg
   og.jpg              the preview image LinkedIn and WhatsApp show when you share the link
   favicon.svg         the tab icon
 .nojekyll             tells GitHub Pages to serve the files as they are
@@ -127,11 +127,11 @@ Copy this into `projects.items` in `content.js`. Only `kind`, `name` and `short`
 
 ### Add a video
 
-**In "Videos I made"** (`videos.items` in `js/content.js`): the video plays on the page from its own file.
+**In "Videos I made"** (`videos.items` in `js/content.js`): upload it to YouTube and use its id (what comes after `v=` or `youtu.be/`). The page shows the poster, and the YouTube player loads when the visitor taps play.
 
 ```js
 {
-  src: "https://…/my-video.mp4", poster: "assets/my-video.jpg",
+  yt: "H7EWc8NeKSA", poster: "assets/my-video.jpg",
   kind: { es: "Animación · 1:30", en: "Animation · 1:30" },
   title: { es: "Título", en: "Title" },
   text: { es: "Una o dos líneas.", en: "One or two lines." },

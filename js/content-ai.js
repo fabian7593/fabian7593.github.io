@@ -29,9 +29,9 @@
   C.ui.cvDownload = L('Download my resume (PDF)', 'Descargar mi resume (PDF)', 'Baixar meu currículo (PDF)');
   C.hero.ctaReel = L('Watch the intro · 0:20', 'Ver la intro · 0:20', 'Ver a intro · 0:20');
 
-  /* The intro reel, shown first in Videos. Files sit in assets/. */
+  /* The intro reel, shown first in Videos: its YouTube id, and its picture in assets/. */
   C.videos.reel = {
-    src: 'assets/reel.mp4', poster: 'assets/reel-poster.jpg',
+    yt: 'H7EWc8NeKSA', poster: 'assets/reel-poster.jpg',
     kind: L('Intro · 0:20', 'Intro · 0:20', 'Intro · 0:20'),
     title: L('Arcane Coder in 20 seconds', 'Arcane Coder en 20 segundos', 'Arcane Coder em 20 segundos'),
     text: L('Arcane Coder is the pseudonym I publish my open-source work under. Behind it is me, Fabián Rosales.',

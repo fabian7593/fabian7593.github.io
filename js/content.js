@@ -449,8 +449,8 @@ window.CONTENT = {
         year: { es: "2022 – actual", en: "2022 – present" },
         name: "Wizard Player",
         short: {
-          es: "Reproductor de video para Android con el motor de VLC, listo para integrar.",
-          en: "A VLC-powered video player for Android, ready to drop into an app."
+          es: "Reproductor de video para Android TV y teléfonos con VLC adentro; se recupera de los cortes de red y es el de la app de Vortex.",
+          en: "A VLC-powered video player for Android TV and phones; it recovers from network drops and is the player in the Vortex app."
         },
         text: {
           es: "Un reproductor listo para integrar en cualquier app Android: una sola función de Jetpack Compose con el motor de VLC. Abre lo que abre VLC (MP4, MKV, AVI, HLS, RTSP) y trae lo que un reproductor necesita, en televisor, teléfono y tableta.",
@@ -960,8 +960,8 @@ window.CONTENT = {
         en: "Vortex: sole engineer; 4 applications in production, ~1,890 backend and ~1,190 Android tests, zero-downtime deploys."
       },
       {
-        es: "Tenshi 2.0: AI SaaS Framework de código abierto con RAG, agentes que se reanudan, MCP y 1 600+ pruebas en CI.",
-        en: "Tenshi 2.0: open-source AI SaaS framework with RAG, resumable agents, MCP and 1,600+ tests in CI."
+        es: "Tenshi 2.0: AI SaaS Framework de código abierto con RAG, agentes que se reanudan, MCP y 1 600+ pruebas en CI, con un curso en video en español e inglés.",
+        en: "Tenshi 2.0: open-source AI SaaS framework with RAG, resumable agents, MCP and 1,600+ tests in CI, plus a video course in English and Spanish."
       },
       {
         es: "Tableros de una plataforma de identidad del Gobierno de Jamaica: 40+ módulos rediseñados y hallazgos de pentest corregidos.",
@@ -984,8 +984,8 @@ window.CONTENT = {
         en: "A fintech app with 32,000+ downloads and banking apps with 220,000+ cumulative downloads."
       },
       {
-        es: "Las aventuras de Ari y Orbi: serie animada de ciencia dibujada con código en 2.5D, con un plugin de Claude Code que lleva el proceso del guion a la entrega; antes probé 16 estilos, incluido 3D completo en Blender.",
-        en: "The Adventures of Ari and Orbi: an animated science series drawn in code in 2.5D, with a Claude Code plugin that runs the process from script to delivery; before that I tested 16 styles, including full 3D in Blender."
+        es: "Las aventuras de Ari y Orbi: serie animada de ciencia dibujada con código en 2.5D, con un plugin de Claude Code que lleva el proceso del guion a la entrega; antes probé 16 estilos, incluido 3D completo en Blender. Ya están la intro y el capítulo 1.",
+        en: "The Adventures of Ari and Orbi: an animated science series drawn in code in 2.5D, with a Claude Code plugin that runs the process from script to delivery; before that I tested 16 styles, including full 3D in Blender. The intro and chapter 1 are done."
       }
     ]
   }

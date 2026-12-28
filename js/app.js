@@ -207,7 +207,9 @@
   /* YouTube videos of a project: thumbnails that open YouTube in a new tab (nothing is embedded). */
   function ytThumbs(list) {
     if (!list || !list.length) return '';
-    return '<ul class="pvids">' + list.map(function (v) {
+    /* a video in the visitor's language goes first */
+    var sorted = list.filter(function (v) { return v.lang === lang; }).concat(list.filter(function (v) { return v.lang !== lang; }));
+    return '<ul class="pvids">' + sorted.map(function (v) {
       return '<li><a class="pvid" href="' + esc(yt(v.id)) + '"' + NEW_TAB + ' aria-label="' + T(C.ui.videos.watch) + ': ' + T(v.title) + '">' +
         '<span class="video__thumb"><img loading="lazy" decoding="async" alt="" src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg"><i></i></span>' +
         '<span class="pvid__t">' + T(v.title) + '</span></a></li>';

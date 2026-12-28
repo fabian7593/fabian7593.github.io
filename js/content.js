@@ -473,7 +473,9 @@ window.CONTENT = {
         linkLabel: { es: "Sitio web", en: "Website" },
         links: [{ url: "https://github.com/fabian7593/Wizard-Player", label: "GitHub" }],
         videos: [
-          { id: "wUU6l5rL3GI", title: { es: "Reproductor de video para Android TV y celular con Jetpack Compose (9:17)", en: "A video player for Android TV and phones with Jetpack Compose (9:17, in Spanish)" } }
+          /* lang: the language spoken in the video; the one in the visitor's language comes first */
+          { id: "PEVWQtA4hkM", lang: "en", title: { es: "Reproductor de video para Android TV y celular con Jetpack Compose (en inglés)", en: "Android TV and phone video player with Jetpack Compose (in English)" } },
+          { id: "wUU6l5rL3GI", lang: "es", title: { es: "Reproductor de video para Android TV y celular con Jetpack Compose (en español)", en: "Android TV and phone video player with Jetpack Compose (in Spanish)" } }
         ],
         shots: [
           { src: "assets/shots/wizard-logo.jpg", alt: { es: "Logo de Wizard Player", en: "Wizard Player logo" }, logo: true },

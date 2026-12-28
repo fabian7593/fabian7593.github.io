@@ -139,10 +139,10 @@ Copy this into `projects.items` in `content.js`. Only `kind`, `name` and `short`
 },
 ```
 
-**Inside a project** (its `videos` list): only the YouTube id is needed (what comes after `v=` in the address). The card or its sheet shows the thumbnail, which opens YouTube.
+**Inside a project** (its `videos` list): only the YouTube id is needed (what comes after `v=` in the address). The card or its sheet shows the thumbnail, which opens YouTube. `lang` (optional) is the language spoken in the video: the one in the visitor's language is shown first.
 
 ```js
-videos: [ { id: "796_B60m0cw", title: { es: "Título", en: "Title" } } ],
+videos: [ { id: "796_B60m0cw", lang: "es", title: { es: "Título", en: "Title" } } ],
 ```
 
 A project can also have a `logo` and a `slogan` (shown next to its name), and a `process` block (title, text, facts, videos) for the road to its current version: its screenshots are the ones marked `phase: "process"`.

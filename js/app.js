@@ -985,7 +985,7 @@
     hold();
   }
 
-  /* Header: "Arcane Coder" scrambles into "AI-Native Engineer" and back, like the name in the hero.
+  /* Header: "Arcane Coder" scrambles into "AI Engineer" and back, like the name in the hero.
      The live text is positioned over two invisible copies of both words, so the header never moves. */
   function brandSwap() {
     var el = $('#navLive'), POOL = 'ABCDEFGHJKLNOPRSTUVXYZabcdefghijklnopqrstuvxyz', cur = 0, timer = 0, raf = 0;

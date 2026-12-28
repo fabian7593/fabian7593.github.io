@@ -15,12 +15,12 @@ window.CONTENT = {
     alias: "Arcane Coder",
     initials: "FR",
     title: {
-      es: "Fabián Rosales · AI-Native Software Engineer",
-      en: "Fabián Rosales · AI-Native Software Engineer"
+      es: "Fabián Rosales · AI Engineer | AI-Native Software Engineer",
+      en: "Fabián Rosales · AI Engineer | AI-Native Software Engineer"
     },
     description: {
-      es: "Ingeniero de IA e ingeniero de software senior en Costa Rica. Productos completos con agentes de IA: backend, web, Android nativo y cloud.",
-      en: "AI engineer and senior software engineer in Costa Rica. Complete products built with AI agents: backend, web, native Android and cloud."
+      es: "AI Engineer e ingeniero de software AI-native en Costa Rica. Productos completos con agentes de IA: backend, web, Android nativo y cloud.",
+      en: "AI Engineer and AI-native software engineer in Costa Rica. Complete products built with AI agents: backend, web, native Android and cloud."
     }
   },
 
@@ -85,7 +85,7 @@ window.CONTENT = {
     ctaProjects: { es: "Ver proyectos", en: "See projects" },
     ctaContact: { es: "Contacto", en: "Contact" },
     facts: [
-      { es: "Ingeniero AI-native · Full stack senior", en: "AI-native engineer · Senior full stack" },
+      { es: "AI Engineer | AI-Native Software Engineer", en: "AI Engineer | AI-Native Software Engineer" },
       { es: "Banca, fintech, salud, gobierno y streaming", en: "Banking, fintech, healthcare, government and streaming" },
       { es: "Costa Rica · UTC−6, en horario de EE. UU.", en: "Costa Rica · UTC−6, overlaps U.S. hours" }
     ]
@@ -897,8 +897,8 @@ window.CONTENT = {
     photoAlt2: { es: "Fabián Rosales como Arcane Coder, en estilo anime", en: "Fabián Rosales as Arcane Coder, in anime style" },
     bio: [
       {
-        es: "Soy ingeniero de software AI-native en Costa Rica. Construyo software con IA integrada: agentes, RAG y guardrails, con LLMs locales o en la nube, siguiendo las reglas de negocio de cada empresa. Y uso agentes de IA a diario para construir más rápido: sitios web, frontend, backend, apps, cloud, SaaS, plugins y skills, y también video.",
-        en: "I'm an AI-native software engineer in Costa Rica. I build software with AI built in: agents, RAG and guardrails, on local or cloud LLMs, following each company's business rules. And I use AI agents daily to build faster: websites, front end, back end, apps, cloud, SaaS, plugins and skills, and video too."
+        es: "Soy AI Engineer e ingeniero de software AI-native en Costa Rica. Construyo software con IA integrada: agentes, RAG y guardrails, con LLMs locales o en la nube, siguiendo las reglas de negocio de cada empresa. Y uso agentes de IA a diario para construir más rápido: sitios web, frontend, backend, apps, cloud, SaaS, plugins y skills, y también video.",
+        en: "I'm an AI Engineer and AI-native software engineer in Costa Rica. I build software with AI built in: agents, RAG and guardrails, on local or cloud LLMs, following each company's business rules. And I use AI agents daily to build faster: websites, front end, back end, apps, cloud, SaaS, plugins and skills, and video too."
       },
       {
         es: "Detrás hay 13 años construyendo sistemas en producción para banca, fintech, salud, gobierno y streaming (OTT): backends en TypeScript/Node.js y .NET, frontends web, apps nativas para Android y Android TV, y la infraestructura cloud que los sostiene.",
@@ -947,8 +947,8 @@ window.CONTENT = {
   ------------------------------------------------------------------ */
   cv: {
     summary: {
-      es: "AI-native senior full-stack software engineer con 13 años entregando software en producción para banca, fintech, salud, gobierno y streaming. Spec-driven development con agentes de IA, flujos multiagente e IA sobre documentos y datos. Llevo productos de cero a producción: backend, web, Android nativo, infraestructura cloud y CI/CD. Único ingeniero de Vortex, un PaaS multi-tenant en producción, y creador de Tenshi, un AI SaaS Framework de código abierto con RAG, agentes de IA y servidor MCP.",
-      en: "AI-native senior full-stack software engineer with 13 years shipping production software for banking, fintech, healthcare, government and streaming. Spec-driven development with AI coding agents, multi-agent workflows and AI grounded in documents and data. I take products from zero to production: backend, web, native Android, cloud infrastructure and CI/CD. Sole engineer of Vortex, a multi-tenant PaaS in production, and creator of Tenshi, an open-source AI SaaS framework with RAG, AI agents and an MCP server."
+      es: "AI Engineer e ingeniero de software AI-native con 13 años entregando software en producción para banca, fintech, salud, gobierno y streaming. Spec-driven development con agentes de IA, flujos multiagente e IA sobre documentos y datos. Llevo productos de cero a producción: backend, web, Android nativo, infraestructura cloud y CI/CD. Único ingeniero de Vortex, un PaaS multi-tenant en producción, y creador de Tenshi, un AI SaaS Framework de código abierto con RAG, agentes de IA y servidor MCP.",
+      en: "AI Engineer and AI-native software engineer with 13 years shipping production software for banking, fintech, healthcare, government and streaming. Spec-driven development with AI coding agents, multi-agent workflows and AI grounded in documents and data. I take products from zero to production: backend, web, native Android, cloud infrastructure and CI/CD. Sole engineer of Vortex, a multi-tenant PaaS in production, and creator of Tenshi, an open-source AI SaaS framework with RAG, AI agents and an MCP server."
     },
     highlights: [
       {

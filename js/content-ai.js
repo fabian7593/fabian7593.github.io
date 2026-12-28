@@ -19,13 +19,13 @@
   C.ui.resume = L('Resume', 'Resume', 'Resume');
   C.ui.top = L('Back to top', 'Volver arriba', 'Voltar ao topo');
   C.ui.social = L('Profiles and contact', 'Perfiles y contacto', 'Perfis e contato');
-  C.meta.alt = L('AI-Native Engineer', 'AI-Native Engineer', 'AI-Native Engineer');
+  C.meta.alt = L('AI Engineer', 'AI Engineer', 'AI Engineer');
   C.ui.nav.process = L('Process', 'Proceso', 'Processo');
   C.ui.more = L('Show {n} more', 'Ver {n} más', 'Ver mais {n}');
   C.ui.less = L('Show less', 'Ver menos', 'Ver menos');
 
   C.hero.kicker = L('AI · Backend · Web · Android · Cloud', 'IA · Backend · Web · Android · Cloud', 'IA · Backend · Web · Android · Cloud');
-  C.meta.role = L('AI-native Software Engineer', 'AI-native Software Engineer', 'AI-native Software Engineer');
+  C.meta.role = L('AI Engineer | AI-Native Software Engineer', 'AI Engineer | AI-Native Software Engineer', 'AI Engineer | AI-Native Software Engineer');
   C.ui.cvDownload = L('Download my resume (PDF)', 'Descargar mi resume (PDF)', 'Baixar meu currículo (PDF)');
   C.hero.ctaReel = L('Watch the intro · 0:20', 'Ver la intro · 0:20', 'Ver a intro · 0:20');
 

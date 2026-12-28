@@ -410,7 +410,12 @@ window.CONTENT = {
         stack: ["TypeScript", "Express 5", "TypeORM", "MariaDB", "Redis", "Agents", "RAG", "MCP"],
         url: "https://fabian7593.github.io/Tenshi-Website/",
         linkLabel: { es: "Sitio web", en: "Website" },
-        links: [{ url: "https://github.com/fabian7593/Tenshi-Backend", label: "GitHub" }],
+        links: [
+          { url: "https://github.com/fabian7593/Tenshi-Backend", label: "GitHub" },
+          /* the course on YouTube, one playlist per language */
+          { url: "https://www.youtube.com/playlist?list=PLZrl4KoBHYuY", label: { es: "Curso en YouTube (inglés)", en: "YouTube course (English)" } },
+          { url: "https://www.youtube.com/playlist?list=PLAxHOXGXs_nQ", label: { es: "Curso en YouTube (español)", en: "YouTube course (Spanish)" } }
+        ],
         shots: [{ src: "assets/shots/tenshi-logo.jpg", alt: { es: "Logo de Tenshi", en: "Tenshi logo" }, logo: true }]
       },
       {
@@ -463,8 +468,12 @@ window.CONTENT = {
           { es: "Versión 1.0 (diciembre 2026), desde Android 7.0, con las reglas de R8 incluidas; es el reproductor de la app de Vortex", en: "Version 1.0 (December 2026), Android 7.0 and later, with R8 rules included; it is the player in the Vortex app" }
         ],
         stack: ["Kotlin", "Jetpack Compose", "LibVLC"],
-        url: "https://github.com/fabian7593/Wizard-Player",
-        linkLabel: "GitHub",
+        url: "https://fabian7593.github.io/Wizard-Player/",
+        linkLabel: { es: "Sitio web", en: "Website" },
+        links: [{ url: "https://github.com/fabian7593/Wizard-Player", label: "GitHub" }],
+        videos: [
+          { id: "wUU6l5rL3GI", title: { es: "Reproductor de video para Android TV y celular con Jetpack Compose (9:17)", en: "A video player for Android TV and phones with Jetpack Compose (9:17, in Spanish)" } }
+        ],
         shots: [
           { src: "assets/shots/wizard-logo.jpg", alt: { es: "Logo de Wizard Player", en: "Wizard Player logo" }, logo: true },
           { src: "assets/shots/wizard-1.jpg", alt: { es: "Wizard Player en un teléfono, con controles de audio y subtítulos", en: "Wizard Player on a phone, with audio and subtitle controls" } },

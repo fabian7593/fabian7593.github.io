@@ -216,6 +216,18 @@
     }).join('') + '</ul>';
   }
 
+  /* A grid card has no room for thumbnails, so its videos show as links in the card's foot,
+     the one in the visitor's language first (the details sheet still shows the thumbnails). */
+  function videoLinks(p) {
+    var list = p.videos || [];
+    var sorted = list.filter(function (v) { return v.lang === lang; }).concat(list.filter(function (v) { return v.lang !== lang; }));
+    return sorted.map(function (v) {
+      var tag = list.length > 1 && v.lang ? ' (' + v.lang.toUpperCase() + ')' : '';
+      return '<a class="link" href="' + esc(yt(v.id)) + '"' + NEW_TAB + ' aria-label="' + T(C.ui.videos.watch) + ': ' + T(v.title) + '">▶ ' +
+        T(C.ui.project.video) + tag + ' ↗</a>';
+    }).join('');
+  }
+
   /* The project's name, with its logo and slogan when it has them. */
   function nameHTML(p, id) {
     var h = '<h3' + (id ? ' id="' + id + '"' : '') + '>' + T(p.name) + '</h3>';
@@ -287,7 +299,7 @@
           (stack.length ? '<ul class="chips">' + stack.slice(0, STACK_MAX).map(chip).join('') +
             (stack.length > STACK_MAX ? '<li class="chips__n">+' + (stack.length - STACK_MAX) + '</li>' : '') + '</ul>' : '') +
         '</div>' +
-        '<div class="card__foot">' + projectLinks(p) + '<button type="button" class="card__more" data-d="' + i + '">' + T(U.details) + '</button></div>' +
+        '<div class="card__foot">' + projectLinks(p) + videoLinks(p) + '<button type="button" class="card__more" data-d="' + i + '">' + T(U.details) + '</button></div>' +
         '</article>';
     }).join('');
     $('#cards').innerHTML = leadHTML + '<div class="cards__grid">' + grid + '</div>';
